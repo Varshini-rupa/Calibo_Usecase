@@ -1,0 +1,12 @@
+plan_id,rule_name,value,description
+optima_secure,coverage_limit,1000000,Sum Insured limit of 10 Lakhs
+optima_secure,waiting_period_months,36,Waiting period for pre-existing diseases (3 years)
+optima_secure,copay_percentage,0,No copay required
+optima_secure,room_rent_limit,No Limit,Single Private A/C Room
+arogya_sanjeevani,coverage_limit,500000,Sum Insured limit of 5 Lakhs
+arogya_sanjeevani,waiting_period_months,48,Waiting period for pre-existing diseases (4 years)
+arogya_sanjeevani,copay_percentage,5,5% copay applicable on all claims
+arogya_sanjeevani,room_rent_limit,5000,Room rent capped at 2% of sum insured per day (5000/day)
+default,coverage_limit,500000,Default fallback coverage limit
+default,waiting_period_months,36,Default waiting period
+default,copay_percentage,10,Default copay percentage

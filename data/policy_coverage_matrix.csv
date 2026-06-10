@@ -1,0 +1,137 @@
+Policy_ID,Diagnosis,Covered
+POL0001,Dengue,Yes
+POL0001,Cancer,Yes
+POL0001,Heart Attack,Yes
+POL0001,Stroke,No
+POL0001,Fracture,Yes
+POL0001,Maternity,No
+POL0001,Diabetes,Yes
+POL0001,Kidney Stone,Yes
+POL0002,Dengue,Yes
+POL0002,Cancer,Yes
+POL0002,Heart Attack,Yes
+POL0002,Stroke,Yes
+POL0002,Fracture,Yes
+POL0002,Maternity,Yes
+POL0002,Diabetes,Yes
+POL0002,Kidney Stone,No
+POL0003,Dengue,No
+POL0003,Cancer,No
+POL0003,Heart Attack,Yes
+POL0003,Stroke,Yes
+POL0003,Fracture,No
+POL0003,Maternity,Yes
+POL0003,Diabetes,No
+POL0003,Kidney Stone,No
+POL0004,Dengue,Yes
+POL0004,Cancer,Yes
+POL0004,Heart Attack,No
+POL0004,Stroke,No
+POL0004,Fracture,No
+POL0004,Maternity,Yes
+POL0004,Diabetes,Yes
+POL0004,Kidney Stone,Yes
+POL0005,Dengue,Yes
+POL0005,Cancer,Yes
+POL0005,Heart Attack,No
+POL0005,Stroke,Yes
+POL0005,Fracture,Yes
+POL0005,Maternity,Yes
+POL0005,Diabetes,Yes
+POL0005,Kidney Stone,No
+POL0006,Dengue,No
+POL0006,Cancer,Yes
+POL0006,Heart Attack,Yes
+POL0006,Stroke,Yes
+POL0006,Fracture,Yes
+POL0006,Maternity,Yes
+POL0006,Diabetes,Yes
+POL0006,Kidney Stone,No
+POL0007,Dengue,Yes
+POL0007,Cancer,Yes
+POL0007,Heart Attack,Yes
+POL0007,Stroke,No
+POL0007,Fracture,No
+POL0007,Maternity,No
+POL0007,Diabetes,Yes
+POL0007,Kidney Stone,Yes
+POL0008,Dengue,No
+POL0008,Cancer,No
+POL0008,Heart Attack,Yes
+POL0008,Stroke,Yes
+POL0008,Fracture,Yes
+POL0008,Maternity,No
+POL0008,Diabetes,Yes
+POL0008,Kidney Stone,Yes
+POL0009,Dengue,No
+POL0009,Cancer,No
+POL0009,Heart Attack,Yes
+POL0009,Stroke,Yes
+POL0009,Fracture,Yes
+POL0009,Maternity,Yes
+POL0009,Diabetes,Yes
+POL0009,Kidney Stone,Yes
+POL0010,Dengue,Yes
+POL0010,Cancer,Yes
+POL0010,Heart Attack,No
+POL0010,Stroke,No
+POL0010,Fracture,Yes
+POL0010,Maternity,No
+POL0010,Diabetes,Yes
+POL0010,Kidney Stone,No
+POL0011,Dengue,Yes
+POL0011,Cancer,No
+POL0011,Heart Attack,Yes
+POL0011,Stroke,Yes
+POL0011,Fracture,No
+POL0011,Maternity,Yes
+POL0011,Diabetes,Yes
+POL0011,Kidney Stone,Yes
+POL0012,Dengue,Yes
+POL0012,Cancer,Yes
+POL0012,Heart Attack,Yes
+POL0012,Stroke,Yes
+POL0012,Fracture,Yes
+POL0012,Maternity,No
+POL0012,Diabetes,Yes
+POL0012,Kidney Stone,Yes
+POL0013,Dengue,Yes
+POL0013,Cancer,No
+POL0013,Heart Attack,No
+POL0013,Stroke,Yes
+POL0013,Fracture,No
+POL0013,Maternity,No
+POL0013,Diabetes,No
+POL0013,Kidney Stone,Yes
+POL0014,Dengue,Yes
+POL0014,Cancer,Yes
+POL0014,Heart Attack,Yes
+POL0014,Stroke,Yes
+POL0014,Fracture,Yes
+POL0014,Maternity,No
+POL0014,Diabetes,Yes
+POL0014,Kidney Stone,Yes
+POL0015,Dengue,No
+POL0015,Cancer,Yes
+POL0015,Heart Attack,Yes
+POL0015,Stroke,Yes
+POL0015,Fracture,No
+POL0015,Maternity,No
+POL0015,Diabetes,Yes
+POL0015,Kidney Stone,No
+POL0016,Dengue,Yes
+POL0016,Cancer,Yes
+POL0016,Heart Attack,Yes
+POL0016,Stroke,Yes
+POL0016,Fracture,Yes
+POL0016,Maternity,Yes
+POL0016,Diabetes,Yes
+POL0016,Kidney Stone,Yes
+POL0017,Dengue,Yes
+POL0017,Cancer,No
+POL0017,Heart Attack,Yes
+POL0017,Stroke,Yes
+POL0017,Fracture,Yes
+POL0017,Maternity,No
+POL0017,Diabetes,Yes
+POL0017,Kidney Stone,Yes

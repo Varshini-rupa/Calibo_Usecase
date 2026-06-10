@@ -1,0 +1,18 @@
+Policy_ID,Policy_Name,Covered_Diseases
+POL0001,Optima Secure,General Hospitalization
+POL0002,Optima Secure+,General + Critical Illness
+POL0003,Optima Lite,Basic Hospitalization
+POL0004,my:health Koti Suraksha,Comprehensive Coverage
+POL0005,Arogya Sanjeevani,General Hospitalization
+POL0006,Critical Illness Silver Plan,"Cancer,Heart Attack,Stroke"
+POL0007,Critical Illness Platinum Plan,All Critical Illnesses
+POL0008,Day2Day Care,Day Care Procedures
+POL0009,Dengue Care,Dengue
+POL0010,Energy,Lifestyle Diseases
+POL0011,Health Wallet,Health Expenses
+POL0012,Health Suraksha Top-Up,Top-Up Coverage
+POL0013,iCan,Cancer
+POL0014,Maxima,Comprehensive Coverage
+POL0015,Women Suraksha,Women's Health
+POL0016,Medisure Super Top-Up,Super Top-Up
+POL0017,Individual Personal Accident,Accidental Injury

@@ -1,0 +1,60 @@
+{
+  "chunks": [
+    {
+      "id": "arogya_sanjeevani_policy.txt_0",
+      "source": "arogya_sanjeevani_policy.txt",
+      "text": "HDFC ERGO Health Insurance Policy Document - Arogya Sanjeevani\nStandard Health Policy Terms and Conditions\n\n1. Coverage Limits (Sum Insured):\nThe policy provides sum insured limits ranging from 1 Lakh to 5 Lakhs (500,000 INR). The standard sum insured is capped at 500,000 INR."
+    },
+    {
+      "id": "arogya_sanjeevani_policy.txt_1",
+      "source": "arogya_sanjeevani_policy.txt",
+      "text": "2. Waiting Periods:\n- Pre-existing Diseases (PED): A waiting period of 48 months (4 years) applies from the policy inception date.\n- Specific Illnesses: A waiting period of 24 months (2 years) applies for specified conditions like cataracts, hernia, hysterectomy, and joint replacement.\n- Initial Waiting Period: A 30-day waiting period applies to all treatments except accidental hospitalization."
+    },
+    {
+      "id": "arogya_sanjeevani_policy.txt_2",
+      "source": "arogya_sanjeevani_policy.txt",
+      "text": "3. Co-payment:\nA compulsory co-payment of 5% applies to all admissible claims under the Arogya Sanjeevani policy. The policyholder must pay 5% of the total admissible claim amount.\n\n4. Room Rent Limits:\nRoom rent charges are capped at 2% of the sum insured per day, up to a maximum of 5,000 INR per day. ICU charges are capped at 5% of the sum insured per day, up to a maximum of 10,000 INR per day. Any charges higher than this will attract proportionate deduction on the total hospital bill."
+    },
+    {
+      "id": "arogya_sanjeevani_policy.txt_3",
+      "source": "arogya_sanjeevani_policy.txt",
+      "text": "5. Exclusions (What is not covered):\n- Outpatient Department (OPD) treatments.\n- Diagnostic services unless leading to active hospitalization.\n- Cosmetic or plastic surgeries.\n- Rehabilitation or convalescence.\n- Dietary supplements and vitamins unless part of treatment during hospitalization."
+    },
+    {
+      "id": "arogya_sanjeevani_policy.txt_4",
+      "source": "arogya_sanjeevani_policy.txt",
+      "text": "6. Document Checklist:\nFor Reimbursement claims, the following mandatory documents are required:\n- Signed Claim Form\n- Original Hospital Discharge Summary\n- Final Itemized Hospital Bill\n- Payment Receipt\n- NEFT Bank detail page\n- Identity Proof (Aadhaar or PAN Card)"
+    },
+    {
+      "id": "optima_secure_policy.txt_0",
+      "source": "optima_secure_policy.txt",
+      "text": "HDFC ERGO Health Insurance Policy Document - Optima Secure\nPolicy Terms and Conditions\n\n1. Coverage Limits (Sum Insured):\nThe policy provides a core sum insured ranging from 5 Lakhs to 20 Lakhs. The standard coverage limit for the basic plan is 1,000,000 INR (10 Lakhs). In addition, the Secure Benefit doubles the base sum insured instantly, meaning a total of 20 Lakhs is available for claims."
+    },
+    {
+      "id": "optima_secure_policy.txt_1",
+      "source": "optima_secure_policy.txt",
+      "text": "2. Waiting Periods:\n- Pre-existing Diseases (PED): A waiting period of 36 months (3 years) applies from the date of policy inception for any pre-existing health condition.\n- Specific Illnesses: A waiting period of 24 months (2 years) applies for specified conditions like cataracts, hernia, joint replacements, and surgeries of varicose veins.\n- Initial Waiting Period: A 30-day waiting period applies to all treatments except accidental hospitalization."
+    },
+    {
+      "id": "optima_secure_policy.txt_2",
+      "source": "optima_secure_policy.txt",
+      "text": "3. Co-payment:\nThere is 0% co-payment under the Optima Secure plan. HDFC ERGO will pay 100% of the admissible claim amount without deduction, subject to sub-limits and exclusions.\n\n4. Room Rent Limits:\nThere is no room rent limit under the Optima Secure plan. The policyholder is entitled to a Single Private A/C Room. In case of admission to a suite or higher category, proportional deductions may apply on the final bill."
+    },
+    {
+      "id": "optima_secure_policy.txt_3",
+      "source": "optima_secure_policy.txt",
+      "text": "5. Exclusions (What is not covered):\n- Plastic or cosmetic surgery unless required as part of reconstructive surgery following an accident.\n- Treatment for alcoholism, drug abuse, or self-inflicted injuries.\n- Obesity treatment and gender reassignment therapies.\n- Non-allopathic treatments unless pre-approved and performed at recognized hospitals.\n- Diagnostic charges incurred without subsequent active hospitalization or doctor recommendation."
+    },
+    {
+      "id": "optima_secure_policy.txt_4",
+      "source": "optima_secure_policy.txt",
+      "text": "6. Document Checklist:\nFor Reimbursement claims, the following mandatory documents are required:\n- Fully signed HDFC ERGO Claim Form\n- Original Discharge Summary from the hospital\n- Final Hospital Bill with clear itemized split\n- Official Payment Receipts from the hospital cash counter\n- Diagnostic reports (X-Ray, MRI, Blood test results)\n- Pharmacy Bills with doctor prescription\n- NEFT Bank details (canceled cheque or passbook copy) for payment transfer.\n- KYC Document: Aadhaar card or PAN card"
+    },
+    {
+      "id": "optima_secure_policy.txt_5",
+      "source": "optima_secure_policy.txt",
+      "text": "ls (canceled cheque or passbook copy) for payment transfer.\n- KYC Document: Aadhaar card or PAN card of the patient."
+    }
+  ],
+  "embeddings": []
+}

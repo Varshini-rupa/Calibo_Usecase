@@ -1,0 +1,26 @@
+Employee_ID,Employee_Name,Role,password_hash
+EMP001,Employee_1,Medical Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP002,Employee_2,Fraud Analyst,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP003,Employee_3,Claim Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP004,Employee_4,Medical Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP005,Employee_5,Medical Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP006,Employee_6,Medical Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP007,Employee_7,Fraud Analyst,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP008,Employee_8,Claim Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP009,Employee_9,Medical Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP010,Employee_10,Senior Approver,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP011,Employee_11,Medical Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP012,Employee_12,Medical Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP013,Employee_13,Fraud Analyst,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP014,Employee_14,Fraud Analyst,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP015,Employee_15,Claim Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP016,Employee_16,Senior Approver,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP017,Employee_17,Fraud Analyst,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP018,Employee_18,Medical Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP019,Employee_19,Claim Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP020,Employee_20,Medical Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP021,Employee_21,Medical Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP022,Employee_22,Fraud Analyst,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP023,Employee_23,Claim Reviewer,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP024,Employee_24,Senior Approver,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu
+EMP025,Employee_25,Senior Approver,$2b$12$IoW.Xd9G3fCDKQFo0AzBgOVqU0Rijkhj9E21oAuFnjsRhBHVhMeLu

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDFC ERGO Claim Pre-Assessment Hub</title>
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="/static/css/styles.css?v=1.1">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Decorative Animated Background Elements -->
+    <div class="bg-gradient-decoration bg-grad-1"></div>
+    <div class="bg-gradient-decoration bg-grad-2"></div>
+
+    <!-- Navigation Header -->
+    <header style="display: none;">
+        <div class="container navbar">
+            <div class="brand" onclick="showScreen(STATE.user.role === 'reviewer' ? 'screen-reviewer-dashboard' : 'screen-customer-dashboard')">
+                <i class="fa-solid fa-shield-halved"></i> HDFC ERGO <span>Pre-Assess</span>
+            </div>
+            <div class="nav-links">
+                <div class="nav-user-info">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <div>
+                        <div id="nav-user-name" style="font-weight: 600;">Varshini Sharma</div>
+                        <div id="nav-user-role" style="font-size: 0.75rem; text-align: right; color: var(--text-muted);">Customer</div>
+                    </div>
+                </div>
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="theme-toggle" onclick="showScreen('screen-settings')" title="AI API Settings">
+                    <i class="fa-solid fa-gears"></i>
+                </button>
+                <button class="btn-logout" onclick="handleLogout()" title="Logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Global Main Content Wrapper -->
+    <main class="container" style="flex-grow: 1; padding-bottom: 40px;">
+
+        <!-- 1. LOGIN SCREEN -->
+        <div id="screen-login" class="screen active auth-wrapper">
+            <div class="card auth-card animate-fade">
+                <div class="auth-header">
+                    <div style="font-size: 3rem; color: var(--primary-blue); margin-bottom: 8px;">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h2 style="font-family: var(--font-title); font-weight: 700; color: var(--primary-blue);">HDFC ERGO</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">AI-Assisted Claims Pre-Assessment Hub</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-role="customer">Customer Portal</div>
+                    <div class="auth-tab" data-role="hospital">Hospital Portal</div>
+                    <div class="auth-tab" data-role="reviewer">Reviewer Portal</div>
+                    <div class="auth-tab" data-role="admin">Admin Portal</div>
+                </div>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Corporate/User Email</label>
+                        <input type="text" id="login-email" class="form-control" required placeholder="e.g. CUST00001 or EMP001" value="CUST00001">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" required placeholder="••••••••" value="hdfc@1234">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; margin-top: 8px;">
+                        Sign In <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    </button>
+                </form>
+                
+                <div style="margin-top: 24px; font-size: 0.8rem; color: var(--text-muted);">
+                    <i class="fa-solid fa-lock"></i> Secured Corporate Network Environment
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. CUSTOMER DASHBOARD SCREEN -->
+        <div id="screen-customer-dashboard" class="screen">
+            <div class="dashboard-header animate-fade">
+                <div>
+                    <h1>Welcome Back, Customer</h1>
+                    <p style="color: var(--text-muted);">Submit new health insurance claims and track pre-assessment reviews</p>
+                </div>
+                <button class="btn btn-primary" onclick="showScreen('screen-submit-claim')">
+                    <i class="fa-solid fa-plus"></i> New Claim Submission
+                </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid-3 animate-fade" style="animation-delay: 0.1s;">
+                <div class="card metric-card">
+                    <div class="metric-icon bg-blue">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Total Claims</div>
+                        <h2 id="stat-cust-total" style="font-family: var(--font-title); font-size: 1.8rem;">0</h2>
+                    </div>
+                </div>
+                <div class="card metric-card">
+                    <div class="metric-icon bg-green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Settled & Approved</div>
+                        <h2 id="stat-cust-approved" style="font-family: var(--font-title); font-size: 1.8rem;">0</h2>
+                    </div>
+                </div>
+                <div class="card metric-card">
+                    <div class="metric-icon bg-orange">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">In Pre-Assessment / Review</div>
+                        <h2 id="stat-cust-pending" style="font-family: var(--font-title); font-size: 1.8rem;">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Card -->
+            <div class="card animate-fade" style="animation-delay: 0.2s;">
+                <h3 style="font-family: var(--font-title); font-weight: 600; margin-bottom: 20px;">Claim Submission History</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Claim ID</th>
+                                <th>Policy Product</th>
+                                <th>Claimed Amount</th>
+                                <th>Diagnosis</th>
+                                <th>Status</th>
+                                <th>Submitted On</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customer-claims-table">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. NEW CLAIM SUBMISSION WIZARD SCREEN -->
+        <div id="screen-submit-claim" class="screen">
+            <div class="dashboard-header animate-fade">
+                <div>
+                    <h1>New Health Claim Request</h1>
+                    <p style="color: var(--text-muted);">Follow the steps below to upload required checklist documents</p>
+                </div>
+                <button class="btn btn-secondary" onclick="showScreen('screen-customer-dashboard')">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+                </button>
+            </div>
+
+            <!-- Wizard Steps Line -->
+            <div class="wizard-steps animate-fade" style="animation-delay: 0.1s;">
+                <div class="wizard-step active">
+                    <div class="step-num">1</div>
+                    <div class="step-label">Claim Details</div>
+                </div>
+                <div class="wizard-step">
+                    <div class="step-num">2</div>
+                    <div class="step-label">Checklist Documents</div>
+                </div>
+                <div class="wizard-step">
+                    <div class="step-num">3</div>
+                    <div class="step-label">Review Submission</div>
+                </div>
+            </div>
+
+            <div class="card animate-fade" style="animation-delay: 0.2s;">
+                <!-- Step 1 Form -->
+                <div class="wizard-content" id="wizard-step-1-content">
+                    <h3 style="font-family: var(--font-title); margin-bottom: 20px;">Step 1: Clinical & Claim Parameters</h3>
+                    <form id="claim-details-form" onsubmit="event.preventDefault(); submitWizardDetails();">
+                        <div class="grid-3" style="grid-template-columns: 1fr 1fr; margin-bottom: 0;">
+                            <div class="form-group">
+                                <label for="wizard-plan-id">Insured Product Plan</label>
+                                <select id="wizard-plan-id" name="plan_id" class="form-control" required>
+                                    <!-- Injected -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="wizard-claim-type">Claim Type Pathway</label>
+                                <select id="wizard-claim-type" name="claim_type" class="form-control" required>
+                                    <option value="cashless">Cashless Claim (via Network Hospital)</option>
+                                    <option value="reimbursement">Reimbursement Claim (Direct Settlement)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="wizard-claim-amount">Hospital Bill Claim Amount (INR)</label>
+                                <input type="number" id="wizard-claim-amount" name="claim_amount" class="form-control" required min="100" placeholder="e.g. 150000">
+                            </div>
+                            <div class="form-group">
+                                <label for="wizard-hospital-name">Hospital Name</label>
+                                <input type="text" id="wizard-hospital-name" name="hospital_name" class="form-control" required placeholder="e.g. Apollo Hospital, Mumbai">
+                            </div>
+                            <div class="form-group" id="group-patient-id" style="display: none;">
+                                <label for="wizard-patient-id">Patient / Customer ID</label>
+                                <input type="text" id="wizard-patient-id" name="customer_id_input" class="form-control" placeholder="e.g. CUST00001">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-diagnosis">Clinical Diagnosis / Cause of Hospitalization</label>
+                            <input type="text" id="wizard-diagnosis" name="diagnosis" class="form-control" required placeholder="e.g. Acute Dengue Fever / Hernia Surgery">
+                        </div>
+                        <div style="display: flex; justify-content: flex-end; margin-top: 24px;">
+                            <button type="submit" class="btn btn-primary">
+                                Next Step: Document Upload <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2 Content -->
+                <div class="wizard-content" id="wizard-step-2-content" style="display: none;">
+                    <h3 style="font-family: var(--font-title); margin-bottom: 8px;">Step 2: Mandatory Checklist Documents</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">
+                        The checklist adapts to your claim type. Please upload the requested files (PDF, PNG, JPG).
+                    </p>
+                    
+                    <div id="wizard-checklist-container">
+                        <!-- Injected -->
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; gap: 16px; margin-top: 32px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                        <button class="btn btn-primary" onclick="goWizardStep(3)">
+                            Next: Review Submission <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3 Content -->
+                <div class="wizard-content" id="wizard-step-3-content" style="display: none;">
+                    <div style="text-align: center; padding: 24px 0;">
+                        <div style="font-size: 4rem; color: var(--status-approved); margin-bottom: 16px;">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h2 style="font-family: var(--font-title); font-weight: 700; margin-bottom: 12px;">Ready for AI Pre-Assessment</h2>
+                        <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 32px; font-size: 0.95rem;">
+                            All files have been securely uploaded. Click the button below to complete submission and trigger the automated rules engine.
+                        </p>
+                        
+                        <div style="display: flex; justify-content: center; gap: 16px;">
+                            <button class="btn btn-secondary" onclick="goWizardStep(2)">
+                                <i class="fa-solid fa-arrow-left"></i> Go Back
+                            </button>
+                            <button class="btn btn-primary" onclick="completeWizard()">
+                                Submit &amp; Start Pre-Assessment <i class="fa-solid fa-square-poll-vertical"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. REVIEWER DASHBOARD SCREEN -->
+        <div id="screen-reviewer-dashboard" class="screen">
+            <div class="dashboard-header animate-fade">
+                <div>
+                    <h1>Claims Assessor Desk</h1>
+                    <p style="color: var(--text-muted);">Manage pending policy assessments and verify rule consistency metrics</p>
+                </div>
+                <button class="btn btn-secondary" onclick="showScreen('screen-settings')">
+                    <i class="fa-solid fa-gears"></i> Engine Settings
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid-3 animate-fade" style="animation-delay: 0.1s;">
+                <div class="card metric-card">
+                    <div class="metric-icon bg-blue">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Total Pipeline Claims</div>
+                        <h2 id="stat-rev-total" style="font-family: var(--font-title); font-size: 1.8rem;">0</h2>
+                    </div>
+                </div>
+                <div class="card metric-card">
+                    <div class="metric-icon bg-orange">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Pending Review</div>
+                        <h2 id="stat-rev-pending" style="font-family: var(--font-title); font-size: 1.8rem;">0</h2>
+                    </div>
+                </div>
+                <div class="card metric-card">
+                    <div class="metric-icon bg-purple">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Escalated Cases</div>
+                        <h2 id="stat-rev-escalated" style="font-family: var(--font-title); font-size: 1.8rem;">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Claims Pending Review Table -->
+            <div class="card animate-fade" style="animation-delay: 0.2s;">
+                <h3 style="font-family: var(--font-title); font-weight: 600; margin-bottom: 20px;">Review Worklist</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Claim ID</th>
+                                <th>User ID</th>
+                                <th>Policy Product</th>
+                                <th>Claimed Amount</th>
+                                <th>Current Status</th>
+                                <th>Submitted On</th>
+                                <th>Pre-Assessment Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviewer-claims-table">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. CLAIM WORKSPACE & PRE-ASSESSMENT REPORT SCREEN -->
+        <div id="screen-reviewer-claim-view" class="screen">
+            <div class="dashboard-header animate-fade">
+                <div>
+                    <h1 style="display: flex; align-items: center; gap: 12px;">
+                        Claim Pre-Assessment Workspace <span id="rev-claim-id" style="color:var(--primary-blue)">CLM-12345</span>
+                    </h1>
+                    <p style="color: var(--text-muted);">Evaluate AI risk suggestions, missing checklists, and RAG exclusions before decisioning</p>
+                </div>
+                <button class="btn btn-secondary" onclick="showScreen('screen-reviewer-dashboard')">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Queue
+                </button>
+            </div>
+
+            <!-- Two Pane Layout -->
+            <div class="workspace-layout animate-fade" style="animation-delay: 0.1s;">
+                
+                <!-- Left Pane: Claim Details and Document Previews -->
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    
+                    <!-- Claim Parameters -->
+                    <div class="card">
+                        <h3 style="font-family: var(--font-title); font-weight: 600; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                            <i class="fa-solid fa-file-invoice"></i> Claim Details
+                        </h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 0.9rem;">
+                            <div>
+                                <div style="color:var(--text-muted); font-size:0.8rem">Patient Name</div>
+                                <strong id="rev-patient-name">Varshini Sharma</strong>
+                            </div>
+                            <div>
+                                <div style="color:var(--text-muted); font-size:0.8rem">Policy Plan</div>
+                                <strong id="rev-plan-id">OPTIMA SECURE</strong>
+                            </div>
+                            <div>
+                                <div style="color:var(--text-muted); font-size:0.8rem">Requested Amount</div>
+                                <strong id="rev-claim-amount">150,000 INR</strong>
+                            </div>
+                            <div>
+                                <div style="color:var(--text-muted); font-size:0.8rem">Hospital</div>
+                                <strong id="rev-hospital">Apollo Hospital, Chennai</strong>
+                            </div>
+                            <div style="grid-column: span 2;">
+                                <div style="color:var(--text-muted); font-size:0.8rem">Diagnosis Code</div>
+                                <strong id="rev-diagnosis">Dengue Fever with Severe Thrombocytopenia</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Uploaded files viewer -->
+                    <div class="card" style="flex-grow: 1;">
+                        <h3 style="font-family: var(--font-title); font-weight: 600; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                            <i class="fa-solid fa-folder-open"></i> Uploaded Documents
+                        </h3>
+                        <div id="rev-uploaded-docs-list">
+                            <!-- Injected -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Pane: AI Pre-Assessment Report -->
+                <div class="card ai-report-card" style="display: flex; flex-direction: column; gap: 20px;">
+                    <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+                        <h2 style="font-family: var(--font-title); font-weight: 700; color: var(--primary-blue); display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+                            <i class="fa-solid fa-microchip"></i> AI Pre-Assessment Report
+                        </h2>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Synthesized with policy documents RAG and static limits verification</p>
+                    </div>
+
+                    <!-- AI recommendation colored box -->
+                    <div id="ai-recommendation-container" class="recommendation-block rec-ready">
+                        <!-- Injected -->
+                    </div>
+
+                    <!-- Checklist status checks -->
+                    <div class="report-section">
+                        <h3><i class="fa-solid fa-clipboard-list"></i> Document Checklist Audit</h3>
+                        <table style="width: 100%; border: none;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid var(--border-color);">
+                                    <th style="padding: 8px 10px;">Document Requirement</th>
+                                    <th style="padding: 8px 10px;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="report-checklist-tbody">
+                                <!-- Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Coverage Check -->
+                    <div class="report-section">
+                        <h3><i class="fa-solid fa-scale-balanced"></i> Financial Limits Validation</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 0.85rem;">
+                            <div class="card" style="padding: 12px; margin-bottom: 0;">
+                                <div style="color:var(--text-muted)">Plan limit</div>
+                                <strong id="check-limit" style="font-size:1rem">-</strong>
+                            </div>
+                            <div class="card" style="padding: 12px; margin-bottom: 0;">
+                                <div style="color:var(--text-muted)">Requested amount</div>
+                                <strong id="check-amount" style="font-size:1rem">-</strong>
+                            </div>
+                            <div class="card" style="padding: 12px; margin-bottom: 0;">
+                                <div style="color:var(--text-muted)">Co-payment</div>
+                                <strong id="check-copay" style="font-size:1rem">-</strong>
+                            </div>
+                            <div class="card" style="padding: 12px; margin-bottom: 0;">
+                                <div style="color:var(--text-muted)">Limit status</div>
+                                <div id="check-limit-status">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Policy findings messages -->
+                    <div class="report-section">
+                        <h3><i class="fa-solid fa-shield-halved"></i> Key Policy Findings</h3>
+                        <div id="report-findings-container">
+                            <!-- Injected -->
+                        </div>
+                    </div>
+
+                    <!-- RAG context excerpts -->
+                    <div class="report-section">
+                        <h3><i class="fa-solid fa-magnifying-glass-nodes"></i> Policy RAG Citations (Top 3)</h3>
+                        <div id="report-rag-context-container">
+                            <!-- Injected -->
+                        </div>
+                    </div>
+
+                    <!-- Reviewer Notes -->
+                    <div class="report-section">
+                        <h3><i class="fa-solid fa-comment-medical"></i> Reviewer Guidelines Summary</h3>
+                        <div id="report-reviewer-notes">
+                            <!-- Injected -->
+                        </div>
+                    </div>
+
+                    <!-- XAI & RAI Report Container -->
+                    <div id="report-xai-container">
+                        <!-- Injected -->
+                    </div>
+
+                    <!-- Decision board -->
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 20px; margin-top: 20px;">
+                        <h3 style="font-family: var(--font-title); margin-bottom: 12px;"><i class="fa-solid fa-signature"></i> human reviewer final decision</h3>
+                        <div class="form-group">
+                            <label for="reviewer-action-notes">Decision Notes / Feedback</label>
+                            <textarea id="reviewer-action-notes" class="form-control" rows="3" placeholder="Enter comments here..."></textarea>
+                        </div>
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-danger" onclick="submitReviewerDecision('Rejected')">
+                                <i class="fa-solid fa-circle-xmark"></i> Reject
+                            </button>
+                            <button class="btn btn-secondary" onclick="submitReviewerDecision('Escalated')" style="border-color:var(--status-escalated); color:var(--status-escalated)">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Escalate
+                            </button>
+                            <button class="btn btn-primary" style="background:var(--status-approved);" onclick="submitReviewerDecision('Approved')">
+                                <i class="fa-solid fa-circle-check"></i> Approve Claim
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. ADMIN DASHBOARD SCREEN -->
+        <div id="screen-admin-dashboard" class="screen">
+            <div class="dashboard-header animate-fade">
+                <div>
+                    <h1>System Administrator Console</h1>
+                    <p style="color: var(--text-muted);">Manage platform metrics and update the RAG Policy Knowledge Base</p>
+                </div>
+            </div>
+
+            <!-- RAG Upload Card -->
+            <div class="card animate-fade" style="animation-delay: 0.1s; max-width: 800px; margin: 0 auto;">
+                <h3 style="font-family: var(--font-title); font-weight: 600; margin-bottom: 20px;">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Update Policy Knowledge Base (RAG)
+                </h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">
+                    Upload a new Policy PDF document. The AI engine will automatically chunk, embed, and index it into ChromaDB for real-time claim assessments.
+                </p>
+                <form id="rag-upload-form" onsubmit="event.preventDefault(); submitAdminRagUpload();">
+                    <div class="form-group">
+                        <label for="admin-pdf-upload">Select Policy PDF</label>
+                        <input type="file" id="admin-pdf-upload" accept="application/pdf" class="form-control" required style="padding: 10px;">
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+                        <button type="submit" class="btn btn-primary" id="btn-admin-upload">
+                            <i class="fa-solid fa-database"></i> Index into RAG
+                        </button>
+                    </div>
+                </form>
+                <div id="admin-upload-status" style="margin-top: 16px; font-weight: 600; font-size: 0.9rem;"></div>
+            </div>
+        </div>
+
+        <!-- 7. HOSPITAL DASHBOARD SCREEN -->
+        <div id="screen-hospital-dashboard" class="screen">
+            <div class="dashboard-header animate-fade">
+                <div>
+                    <h1 id="hosp-dash-title">Network Hospital Portal</h1>
+                    <p style="color: var(--text-muted);">Initiate Cashless pre-authorization requests and upload clinical notes</p>
+                </div>
+                <button class="btn btn-primary" onclick="startHospitalWizard()">
+                    <i class="fa-solid fa-notes-medical"></i> New Cashless Pre-Auth
+                </button>
+            </div>
+
+            <!-- Table Card -->
+            <div class="card animate-fade" style="animation-delay: 0.1s;">
+                <h3 style="font-family: var(--font-title); font-weight: 600; margin-bottom: 20px;">Pre-Auth Submission History</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Claim ID</th>
+                                <th>Patient ID</th>
+                                <th>Policy Product</th>
+                                <th>Estimated Amount</th>
+                                <th>Diagnosis</th>
+                                <th>Status</th>
+                                <th>Submitted On</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hospital-claims-table">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. ENGINE SETTINGS SCREEN -->
+        <div id="screen-settings" class="screen">
+            <div class="dashboard-header animate-fade">
+                <div>
+                    <h1>AI Pre-Assessment Settings</h1>
+                    <p style="color: var(--text-muted);">Configure LLM key inputs, mock environment states, and engine variables</p>
+                </div>
+                <button class="btn btn-secondary" onclick="saveSettings()">
+                    <i class="fa-solid fa-circle-check"></i> Save & Exit
+                </button>
+            </div>
+
+            <div class="card animate-fade" style="max-width: 600px; margin: 0 auto; animation-delay: 0.1s;">
+                <h3 style="font-family: var(--font-title); font-weight: 600; margin-bottom: 24px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                    <i class="fa-solid fa-microchip"></i> Engine Configurations
+                </h3>
+                
+                <div class="form-group">
+                    <label for="settings-api-key">Gemini Developer API Key</label>
+                    <input type="password" id="settings-api-key" class="form-control" placeholder="AIzaSy...">
+                    <small style="color: var(--text-muted); display: block; margin-top: 6px; font-size: 0.75rem;">
+                        Stored locally in browser cache. Used for real-time document embedding and report synthesis.
+                    </small>
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 12px; margin-top: 24px;">
+                    <input type="checkbox" id="settings-mock-mode" style="width: 20px; height: 20px; cursor: pointer;">
+                    <div>
+                        <label for="settings-mock-mode" style="margin-bottom: 0; cursor: pointer; font-weight: 600;">Enable Fallback Mock AI Reports</label>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">
+                            If enabled, the engine will use rules and templates instead of making Gemini LLM network calls.
+                        </span>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; margin-top: 32px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                    <button class="btn btn-primary" onclick="saveSettings()">
+                        Apply Configuration Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Document Text Viewer Modal Overlay -->
+    <div id="doc-text-modal" class="loading-overlay" style="display: none; background: rgba(0,0,0,0.65);">
+        <div class="card" style="width: 100%; max-width: 680px; max-height: 80vh; display: flex; flex-direction: column; overflow: hidden;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 16px;">
+                <h3 id="modal-doc-title" style="font-family: var(--font-title); font-weight: 600;">Document Extracted Text</h3>
+                <button class="theme-toggle" onclick="closeDocTextModal()"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div style="flex-grow: 1; overflow-y: auto; background: rgba(28, 63, 148, 0.02); border-radius: 8px; border: 1px solid var(--border-color); padding: 16px; font-family: monospace; font-size: 0.85rem; white-space: pre-wrap;" id="modal-doc-text">
+                <!-- Text Injected -->
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+                <button class="btn btn-secondary btn-sm" onclick="closeDocTextModal()">Close Viewer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spinner Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loader-spinner"></div>
+        <div id="loader-message" style="font-weight: 600; color: var(--primary-blue); font-size: 0.95rem;">Please Wait...</div>
+    </div>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 HDFC ERGO General Insurance Company. Internal Review Platform. Secured by Gemini AI.
+        </div>
+    </footer>
+
+    <!-- ╔══════════════════════════════════════════╗ -->
+    <!-- ║  Modular JS — Load Order Matters!       ║ -->
+    <!-- ║  1. config.js  → STATE + apiCall        ║ -->
+    <!-- ║  2. ui.js      → showScreen, loaders    ║ -->
+    <!-- ║  3. auth.js    → login / logout         ║ -->
+    <!-- ║  4. claims.js  → dashboards + wizard    ║ -->
+    <!-- ║  5. assessment.js → AI report render    ║ -->
+    <!-- ╚══════════════════════════════════════════╝ -->
+    <script src="/static/js/config.js?v=1.1"></script>
+    <script src="/static/js/ui.js?v=1.1"></script>
+    <script src="/static/js/auth.js?v=1.1"></script>
+    <script src="/static/js/claims.js?v=1.1"></script>
+    <script src="/static/js/xai.js?v=1.1"></script>
+    <script src="/static/js/assessment.js?v=1.1"></script>
+
+    <!-- Wizard step navigation helper (used by inline onclick buttons) -->
+    <script>
+        function goWizardStep(step) {
+            STATE.currentWizardStep = step;
+            // _updateWizardUI is private in claims.js; call public alias
+            document.querySelectorAll(".wizard-content").forEach((panel, idx) => {
+                panel.style.display = (idx + 1 === STATE.currentWizardStep) ? "block" : "none";
+            });
+            document.querySelectorAll(".wizard-step").forEach((s, idx) => {
+                s.classList.remove("active", "completed");
+                if (idx + 1 === STATE.currentWizardStep) s.classList.add("active");
+                else if (idx + 1 < STATE.currentWizardStep) s.classList.add("completed");
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+plan_id,plan_name,category
+optima_secure,Optima Secure,Core
+optima_secure_plus,Optima Secure+,Core
+optima_lite,Optima Lite,Core
+koti_suraksha,my:Health Koti Suraksha,Core
+arogya_sanjeevani,Arogya Sanjeevani,Core
+health_suraksha_topup,Health Suraksha Top-Up,Core
+maxima,Maxima,Core
+energy,Energy,Core
+ican,iCan,Core
+critical_silver,Critical Illness Silver,Critical
+critical_platinum,Critical Illness Platinum,Critical
+day2day_care,Day2Day Care,Core
+dengue_care,Dengue Care,Core
+personal_accident,Individual Personal Accident,Core
+medisure_topup,Medisure Super Top-Up,Core

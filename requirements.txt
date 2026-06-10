@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────────
+# HDFC ERGO Insurance Claim Pre-Assessment Agent
+# Full Requirements File
+# ─────────────────────────────────────────────────────────────────
+
+# ── Core Web Framework ────────────────────────────────────────────
+fastapi==0.110.1
+starlette==0.37.2
+uvicorn==0.29.0
+python-multipart>=0.0.9
+
+# ── Data Validation ───────────────────────────────────────────────
+pydantic>=2.0.0
+
+# ── Environment & Config ──────────────────────────────────────────
+python-dotenv>=1.0.0
+
+# ── Google AI / Gemini (LLM + OCR + NLP + Embeddings) ────────────
+google-genai>=2.0.0
+google-generativeai>=0.8.0      # legacy SDK fallback
+
+# ── RAG / Vector Database ─────────────────────────────────────────
+chromadb                         # Persistent vector store (Phase 2A)
+numpy<2.0.0                      # Cosine similarity + ML computations
+
+# ── Document Processing / OCR ─────────────────────────────────────
+pypdf>=4.0.0                     # PDF text extraction
+pillow>=10.0.0                   # Image handling for Gemini Vision OCR
+
+# ── ML Layer (Fraud Detection + Anomaly Detection) ────────────────
+scikit-learn>=1.3.0              # IsolationForest anomaly detection
+joblib>=1.3.0                    # Save/load trained ML models
+
+# ── Authentication (JWT + Password Hashing) ───────────────────────
+python-jose[cryptography]        # JWT token creation & verification
+bcrypt                           # Secure bcrypt password hashing
+
+# ── Testing ───────────────────────────────────────────────────────
+pytest==8.1.1
+pytest-cov==5.0.0
+httpx>=0.28.1                    # HTTP client for API tests

@@ -1,0 +1,8 @@
+document_type,display_name,is_mandatory
+pre_auth_form,Pre-Authorization Form,true
+policy_number,Policy Number,true
+health_id,Health ID Card,true
+id_proof,Aadhaar / PAN,true
+prescription,Doctor Prescription,true
+diagnosis_notes,Diagnosis Notes,true
+medical_history,Relevant Medical History,true
